@@ -1,0 +1,11 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Ajustes menores para tarjetas Material */
+.mat-mdc-card {
+  margin: 12px 0;
+}
+
+

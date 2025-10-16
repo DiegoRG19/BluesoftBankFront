@@ -1,0 +1,41 @@
+<mat-card>
+  <h2>Reportes</h2>
+  <div>
+    <button mat-raised-button color="primary" (click)="obtenerClientesActivos()">Clientes más activos (mes actual)</button>
+    <button mat-raised-button color="accent" style="margin-left:8px" (click)="obtenerRetirosFuera()">Retiros fuera de ciudad</button>
+  </div>
+
+  <div style="margin-top:12px">
+    <h3>Clientes más activos</h3>
+    <table mat-table [dataSource]="clientesActivos" *ngIf="clientesActivos.length">
+      <ng-container matColumnDef="cliente">
+        <th mat-header-cell *matHeaderCellDef> Cliente </th>
+        <td mat-cell *matCellDef="let c"> {{c.cliente}} </td>
+      </ng-container>
+      <ng-container matColumnDef="transacciones">
+        <th mat-header-cell *matHeaderCellDef> # Transacciones </th>
+        <td mat-cell *matCellDef="let c"> {{c.transacciones}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['cliente','transacciones']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['cliente','transacciones'];"></tr>
+    </table>
+  </div>
+
+  <div style="margin-top:12px">
+    <h3>Retiros fuera de ciudad</h3>
+    <table mat-table [dataSource]="retirosFuera" *ngIf="retirosFuera.length">
+      <ng-container matColumnDef="cliente">
+        <th mat-header-cell *matHeaderCellDef> Cliente </th>
+        <td mat-cell *matCellDef="let c"> {{c.cliente}} </td>
+      </ng-container>
+      <ng-container matColumnDef="total">
+        <th mat-header-cell *matHeaderCellDef> Total Retiros </th>
+        <td mat-cell *matCellDef="let c"> {{c.totalRetiros}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="['cliente','total']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['cliente','total'];"></tr>
+    </table>
+  </div>
+</mat-card>
